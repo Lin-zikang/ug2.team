@@ -1,9 +1,9 @@
-﻿const CACHE_NAME = 'ug2-content-center-v15-logo-only-20260919';
+﻿const CACHE_NAME = 'ug2-content-center-v3';
 const MAX_AGE = 24 * 60 * 60 * 1000;
 const CORE_ASSETS = [
-  './community.html?v=20260919-r5',
+  './community.html?v=v3',
   './assets/community.css?v=20260919-r6',
-  './assets/community.js?v=20260919-r5',
+  './assets/community.js?v=v3',
   './assets/library-loader.js?v=20260919-r3',
   './logo.svg',
   './vendor/marked.min.js',
