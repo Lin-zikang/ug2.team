@@ -7,8 +7,8 @@
   const FALLBACK_ITEMS_KEY = 'ug2-local-items-v1';
   const DB_NAME = 'ug2-content-center';
   const DB_STORE = 'completed';
-  const SUBMISSION_KEY = 'UG2-OFFICIAL-SUBMISSION-KEY-v1::United-Grade-2';
-  const PBKDF2_ITERATIONS = 120000;
+  const SUBMISSION_KEY = 'UG2-v3::a481f5106334d175faad14f1ae202b08d327523169a38bee0054424c3b71647d';
+  const PBKDF2_ITERATIONS = 100000;
   const HOME_WORDMARK_URL = 'https://i.imgs.ovh/2026/06/21/1cd907bf4c68be34bca7f75690bd1757.png';
   const LATEX_RENDER_API = 'https://www.zhihu.com/equation?tex=';
   const PAGE_SIZE = 6;
@@ -372,7 +372,7 @@
     );
     return JSON.stringify({
       format: 'UG2-ENCRYPTED-TXT',
-      version: 2,
+      version: 3,
       encryption: {
         algorithm: 'AES-256-GCM',
         kdf: 'PBKDF2-SHA-256',
@@ -388,7 +388,7 @@
     let envelope;
     try { envelope = JSON.parse(String(text).replace(/^\uFEFF/, '')); }
     catch (_) { throw new Error('不是有效的 UG2 加密文本文件。'); }
-    if (envelope?.format !== 'UG2-ENCRYPTED-TXT' || !envelope.encryption) {
+    if (envelope?.format !== 'UG2-ENCRYPTED-TXT' || envelope.version !== 3 || !envelope.encryption || envelope.encryption.iterations !== PBKDF2_ITERATIONS) {
       throw new Error('文件格式不受支持。');
     }
     const salt = base64ToArray(envelope.encryption.salt);
